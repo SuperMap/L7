@@ -729,7 +729,7 @@ export interface ILayerService {
   remove(layer: ILayer, parentLayer?: ILayer): Promise<void>;
   removeAllLayers(): void;
   updateLayerRenderList(): void;
-  reRender(): void;
+  reRender(id?: string): void;
   beforeRenderData(layer: ILayer): Promise<void>;
   renderMask(masks: ILayer[]): void;
   renderTileLayer(layer: ILayer): Promise<void>;

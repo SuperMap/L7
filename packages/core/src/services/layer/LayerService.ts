@@ -51,8 +51,15 @@ export default class LayerService
   @inject(TYPES.IDebugService)
   private readonly debugService: IDebugService;
 
-  public reRender = throttle(() => {
-    this.renderLayers();
+  public reRender = throttle((id) => {
+    if(id) {
+      const layer: ILayer | undefined = this.layerList?.find(
+        (item) => item.id === id,
+      );
+      if (!layer) return;
+      // @ts-ignore
+      layer?.emit('re-render');
+    }
   }, 32);
 
   public throttleRenderLayers = throttle(() => {
@@ -123,7 +130,7 @@ export default class LayerService
       }
     }
     this.updateLayerRenderList();
-    // layer.destroy();
+    layer.destroy();
     // this.renderLayers();
     this.emit('layerChange', this.layers);
   }

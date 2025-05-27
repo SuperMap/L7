@@ -214,14 +214,14 @@ export default class BaseTileLayer {
             if (tileLayer.getLayers().length !== 0) {
               this.tileLayerService.addTile(tileLayer);
               this.tileLayerService.updateTileVisible(tile);
-              this.layerService.reRender();
+              this.layerService.reRender(this.parent.id);
             }
           } else {
             // 已加载瓦片
 
             this.tileLayerService.updateTileVisible(tile);
             this.tilePickService.setPickState();
-            this.layerService.reRender();
+            this.layerService.reRender(this.parent.id);
           }
         }),
     );
