@@ -1,0 +1,12 @@
+export declare function fromWGS84(coor: [number, number] | undefined, map: mapboxgl.Map | maplibregl.Map | maplibregl.Map): any;
+export declare function toWGS84(coor: [number, number] | undefined, map: mapboxgl.Map | maplibregl.Map): any;
+export declare function toLngLat(coor: [number, number] | undefined, map: mapboxgl.Map | maplibregl.Map): any[] | undefined;
+export declare function getCRSExtent(map: mapboxgl.Map | maplibregl.Map): any;
+export declare function transformToMultiCoor(lnglat: [number, number], map: mapboxgl.Map | maplibregl.Map, worldScale?: 512): [number, number];
+export declare function transformOffset(originCoor: Array<number>, map: mapboxgl.Map | maplibregl.Map, worldScale?: number, targetLnglat?: [number, number]): Array<number>;
+export declare function transformLnglat(xy: [number, number], map: mapboxgl.Map | maplibregl.Map, worldScale?: number, targetLnglat?: [number, number]): [number, number];
+export declare function isMultiCoor(map: any): boolean;
+export declare function getCoordinateSystem(map: any, offsetCoordinate?: boolean): boolean;
+export declare function getEPSGCode(map: any): string;
+export declare function getTileXY(lnglat: [number, number], z: number, map: mapboxgl.Map | maplibregl.Map): number[];
+export declare function getTileBounds(x: number, y: number, z: number, map: mapboxgl.Map | maplibregl.Map): any;

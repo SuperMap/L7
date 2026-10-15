@@ -12,6 +12,7 @@ varying vec4 v_color;
 varying vec4 v_line_data;
 
 uniform float u_line_texture: 0.0;
+uniform float u_reverse_pattern;
 uniform sampler2D u_texture;
 uniform vec2 u_textSize;
 varying float v_segmentIndex;
@@ -70,8 +71,10 @@ void main() {
     float redioCount = arcRadio * count;
 
     float u = fract(redioCount - time);
-
     float v = v_line_data.a;  // 线图层贴图部分的 v 坐标值
+    if (u_reverse_pattern > 0.5) {
+      v = 1.0 - v;
+    }
     vec2 uv= v_iconMapUV / u_textSize + vec2(u, v) / u_textSize * 64.;
     vec4 pattern = texture2D(u_texture, uv);
 

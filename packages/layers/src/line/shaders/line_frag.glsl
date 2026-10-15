@@ -11,6 +11,7 @@ varying vec4 v_color;
 
 // line texture
 uniform float u_line_texture;
+uniform float u_reverse_pattern;
 uniform sampler2D u_texture;
 uniform vec2 u_textSize;
 varying vec2 v_iconMapUV;
@@ -41,6 +42,9 @@ void main() {
     float d_texPixelLen = v_texture_data.b;  // 贴图的像素长度，根据地图层级缩放
     float u = fract(mod(aDistance, d_texPixelLen)/d_texPixelLen - animateSpeed);
     float v = v_texture_data.a;  // 线图层贴图部分的 v 坐标值
+    if (u_reverse_pattern > 0.5) {
+      v = 1.0 - v;
+    }
 
     // v = max(smoothstep(0.95, 1.0, v), v);
     vec2 uv= v_iconMapUV / u_textSize + vec2(u, v) / u_textSize * 64.;

@@ -26,6 +26,7 @@ export default class LineWallModel extends BaseModel {
       textureBlend = 'normal',
       heightfixed = false,
       lineTexture = false,
+      linePatternOrientation = 'east-to-west',
       iconStep = 100,
       iconStepCount = 1,
     } = this.layer.getLayerConfig() as ILineLayerStyleOptions;
@@ -52,6 +53,7 @@ export default class LineWallModel extends BaseModel {
       // 纹理支持参数
       u_texture: this.texture, // 贴图
       u_line_texture: lineTexture ? 1.0 : 0.0, // 传入线的标识
+      u_reverse_pattern: linePatternOrientation === 'west-to-east' ? 1.0 : 0.0,
       u_iconStepCount: iconStepCount,
       u_icon_step: iconStep,
       u_textSize: [1024, this.iconService.canvasHeight || 128],

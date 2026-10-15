@@ -34,6 +34,7 @@ export default class GreatCircleModel extends BaseModel {
       lineType = 'solid',
       dashArray = [10, 5],
       lineTexture = false,
+      linePatternOrientation = 'east-to-west',
       iconStep = 100,
       segmentNumber = 30,
     } = this.layer.getLayerConfig() as Partial<ILineLayerStyleOptions>;
@@ -65,6 +66,7 @@ export default class GreatCircleModel extends BaseModel {
       // 纹理支持参数
       u_texture: this.texture, // 贴图
       u_line_texture: lineTexture ? 1.0 : 0.0, // 传入线的标识
+      u_reverse_pattern: linePatternOrientation === 'west-to-east' ? 1.0 : 0.0,
       u_icon_step: iconStep,
       u_textSize: [1024, this.iconService.canvasHeight || 128],
 

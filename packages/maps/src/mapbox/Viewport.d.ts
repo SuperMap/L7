@@ -1,0 +1,18 @@
+import { IMapCamera, IViewport } from '@antv/l7-core';
+import WebMercatorViewport from '../viewport-mercator-project/web-mercator-viewport';
+export default class Viewport implements IViewport {
+    viewport: WebMercatorViewport;
+    private map;
+    syncWithMapCamera(mapCamera: Partial<IMapCamera>): void;
+    getZoom(): number;
+    getZoomScale(): number;
+    getCenter(): [number, number];
+    getProjectionMatrix(): number[];
+    getModelMatrix(): number[];
+    getViewMatrix(): number[];
+    getViewMatrixUncentered(): number[];
+    getViewProjectionMatrix(): number[];
+    getViewProjectionMatrixUncentered(): number[];
+    getFocalDistance(): number;
+    projectFlat(lngLat: [number, number], scale?: number | undefined): [number, number];
+}

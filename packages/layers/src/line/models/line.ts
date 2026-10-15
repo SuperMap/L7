@@ -48,6 +48,7 @@ export default class LineModel extends BaseModel {
       lineType = 'solid',
       dashArray = [10, 5, 0, 0],
       lineTexture = false,
+      linePatternOrientation = 'east-to-west',
       iconStep = 100,
       vertexHeightScale = 20.0,
       borderWidth = 0.0,
@@ -92,6 +93,7 @@ export default class LineModel extends BaseModel {
       // 纹理支持参数
       u_texture: this.texture, // 贴图
       u_line_texture: lineTexture ? 1.0 : 0.0, // 传入线的标识
+      u_reverse_pattern: linePatternOrientation === 'west-to-east' ? 1.0 : 0.0,
       u_icon_step: iconStep,
       u_textSize: [1024, this.iconService.canvasHeight || 128],
 

@@ -29,6 +29,8 @@ export enum TextureBlend {
   REPLACE = 'replace',
 }
 
+export type LinePatternOrientation = 'west-to-east' | 'east-to-west';
+
 /**
  * 基础图层类型定义
  */
@@ -62,6 +64,7 @@ export interface ILineLayerStyleOptions extends IBaseLayerStyleOptions {
 
   forward?: boolean; // 可选参数、是否反向(arcLine)
   lineTexture?: boolean; // 可选参数、是否开启纹理贴图功能(all)
+  linePatternOrientation?: LinePatternOrientation; // 可选参数、线贴图方向
   iconStep?: number; // 可选参数、纹理贴图步长(all)
   iconStepCount?: number; // 可选参数、纹理贴图间隔
   textureBlend?: TextureBlend; // 可选参数、供给纹理贴图使用(all)

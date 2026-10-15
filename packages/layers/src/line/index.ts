@@ -1,12 +1,26 @@
 import { IParseDataItem } from '@antv/l7-core';
 import BaseLayer from '../core/BaseLayer';
-import { ILineLayerStyleOptions } from '../core/interface';
+import { ILineLayerStyleOptions, LinePatternOrientation } from '../core/interface';
 import LineModels, { LineModelType } from './models';
 
 export default class LineLayer extends BaseLayer<ILineLayerStyleOptions> {
   public type: string = 'LineLayer';
   public enableShaderEncodeStyles = ['opacity', 'offsets', 'stroke'];
   public arrowInsertCount: number = 0;
+
+  public getLinePatternOrientation(): LinePatternOrientation {
+    return this.rawConfig.linePatternOrientation || 'east-to-west';
+  }
+
+  public setLinePatternOrientation(orientation: LinePatternOrientation): this {
+    if (orientation !== 'west-to-east' && orientation !== 'east-to-west') {
+      throw new Error("linePatternOrientation must be 'west-to-east' or 'east-to-west'");
+    }
+    this.rawConfig.linePatternOrientation = orientation;
+    this.updateLayerConfig({ linePatternOrientation: orientation });
+    this.reRender();
+    return this;
+  }
   public defaultSourceConfig = {
     data: [
       {

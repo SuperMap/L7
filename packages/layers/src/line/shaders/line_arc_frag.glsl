@@ -14,6 +14,7 @@ uniform float u_time;
 uniform vec4 u_animate: [ 1., 2., 1.0, 0.2 ];
 
 uniform float u_line_texture;
+uniform float u_reverse_pattern;
 uniform sampler2D u_texture;
 uniform vec2 u_textSize;
 
@@ -54,6 +55,9 @@ void main() {
 
     float u = fract(redioCount - time);
     float v = v_lineData.a; // 横向 v
+    if (u_reverse_pattern > 0.5) {
+      v = 1.0 - v;
+    }
     vec2 uv= v_iconMapUV / u_textSize + vec2(u, v) / u_textSize * 64.;
 
     vec4 pattern = texture2D(u_texture, uv);
