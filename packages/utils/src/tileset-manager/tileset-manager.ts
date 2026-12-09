@@ -14,6 +14,7 @@ import {
   isLatLonBoundsContains,
 } from './utils/bound-buffer';
 import { getTileIndices, osmLonLat2TileXY } from './utils/lonlat-tile';
+import { validateBounds } from './utils/validate-bounds';
 
 export enum TileEventType {
   TilesLoadStart = 'tiles-load-start',
@@ -80,7 +81,12 @@ export class TilesetManager extends EventEmitter {
       options.maxZoom === undefined
         ? this.options.maxZoom
         : Math.floor(options.maxZoom);
-    this.options = { ...this.options, ...options, minZoom, maxZoom };
+    // 校验 extent 合法性，避免非法 bounds 影响瓦片索引计算
+    const extent =
+      options.extent === undefined
+        ? this.options.extent
+        : validateBounds(options.extent);
+    this.options = { ...this.options, ...options, minZoom, maxZoom, extent };
   }
 
   public throttleUpdate = throttle((zoom, latLonBounds) => {
